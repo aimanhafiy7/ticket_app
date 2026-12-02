@@ -1,3 +1,4 @@
+import 'package:ticket_app/utils/app_styles.dart';
 import 'package:flutter/material.dart';
 import 'package:ticket_app/screens/home_screen.dart';
 import 'package:ticket_app/screens/profile_screen.dart';
@@ -30,7 +31,7 @@ class _BottomBarState extends State<BottomBar> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text("My Tickets")),
+      backgroundColor: Styles.bgColor,
       body: Center(child: _widgetOptions[_selectedIndex]),
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _selectedIndex,

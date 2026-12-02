@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:ticket_app/utils/app_media.dart';
 import 'package:ticket_app/utils/app_styles.dart';
+import 'package:ticket_app/widgets/app_double_text.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -33,11 +35,36 @@ class HomeScreen extends StatelessWidget {
                         borderRadius: BorderRadius.circular(10),
                         image: const DecorationImage(
                           fit: BoxFit.fitHeight,
-                          image: AssetImage("assets/images/img_1.png"),
+                          image: AssetImage(AppMedia.logo),
                         ),
                       ),
                     ),
                   ],
+                ),
+                const SizedBox(height: 25),
+                // Search box
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    vertical: 12,
+                    horizontal: 12,
+                  ),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(10),
+                    color: const Color(0xFFF4F6FD),
+                  ),
+                  child: Row(
+                    children: [
+                      const Icon(Icons.search, color: Color(0xFFBFC205)),
+                      const SizedBox(width: 10),
+                      Text("Search", style: Styles.headLineStyle4),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 40),
+                AppDoubleText(
+                  bigText: "Upcoming Flights",
+                  smallText: "View all",
+                  func: () {},
                 ),
               ],
             ),
