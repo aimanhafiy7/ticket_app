@@ -4,10 +4,12 @@ import 'package:ticket_app/utils/app_styles.dart';
 class AppTicketTabs extends StatefulWidget {
   final String firstTab;
   final String secondTab;
+  final ValueChanged<int>? onChanged;
   const AppTicketTabs({
     super.key,
     required this.firstTab,
     required this.secondTab,
+    this.onChanged,
   });
 
   @override
@@ -21,7 +23,10 @@ class _AppTicketTabsState extends State<AppTicketTabs> {
     final width = MediaQuery.of(context).size.width;
     final bool active = selected == index;
     return GestureDetector(
-      onTap: () => setState(() => selected = index),
+      onTap: () {
+        setState(() => selected = index);
+        widget.onChanged?.call(index);
+      },
       child: Container(
         width: width * 0.44,
         padding: const EdgeInsets.symmetric(vertical: 7),

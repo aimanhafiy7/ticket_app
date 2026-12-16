@@ -6,8 +6,15 @@ import 'package:ticket_app/widgets/app_double_text.dart';
 import 'package:ticket_app/widgets/app_icon_text.dart';
 import 'package:ticket_app/widgets/app_ticket_tabs.dart';
 
-class SearchScreen extends StatelessWidget {
+class SearchScreen extends StatefulWidget {
   const SearchScreen({super.key});
+
+  @override
+  State<SearchScreen> createState() => _SearchScreenState();
+}
+
+class _SearchScreenState extends State<SearchScreen> {
+  bool isHotels = false;
 
   @override
   Widget build(BuildContext context) {
@@ -22,16 +29,24 @@ class SearchScreen extends StatelessWidget {
             style: Styles.headLineStyle1.copyWith(fontSize: 35),
           ),
           const SizedBox(height: 20),
-          const AppTicketTabs(firstTab: "Airline tickets", secondTab: "Hotels"),
+          AppTicketTabs(
+            firstTab: "Airline tickets",
+            secondTab: "Hotels",
+            onChanged: (index) => setState(() => isHotels = index == 1),
+          ),
           const SizedBox(height: 25),
-          const AppIconText(
-            icon: Icons.flight_takeoff_rounded,
-            text: "Departure",
+          AppIconText(
+            icon: isHotels
+                ? Icons.location_on_outlined
+                : Icons.flight_takeoff_rounded,
+            text: isHotels ? "Destination" : "Departure",
           ),
           const SizedBox(height: 20),
-          const AppIconText(
-            icon: Icons.flight_land_rounded,
-            text: "Arrival",
+          AppIconText(
+            icon: isHotels
+                ? Icons.calendar_month_outlined
+                : Icons.flight_land_rounded,
+            text: isHotels ? "Check-in date" : "Arrival",
           ),
           const SizedBox(height: 25),
           Container(
@@ -42,7 +57,7 @@ class SearchScreen extends StatelessWidget {
             ),
             child: Center(
               child: Text(
-                "Find tickets",
+                isHotels ? "Find hotels" : "Find tickets",
                 style: Styles.textStyle.copyWith(color: Colors.white),
               ),
             ),

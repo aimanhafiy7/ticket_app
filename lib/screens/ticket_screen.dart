@@ -17,6 +17,7 @@ class TicketScreen extends StatefulWidget {
 
 class _TicketScreenState extends State<TicketScreen> {
   int ticketIndex = 0;
+  bool showUpcoming = true;
 
   @override
   void didChangeDependencies() {
@@ -29,7 +30,8 @@ class _TicketScreenState extends State<TicketScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final ticket = ticketList[ticketIndex];
+    final list = showUpcoming ? ticketList : previousTicketList;
+    final ticket = list[ticketIndex % list.length];
     return Scaffold(
       backgroundColor: Styles.bgColor,
       body: ListView(
@@ -47,7 +49,15 @@ class _TicketScreenState extends State<TicketScreen> {
             ),
           Text("Tickets", style: Styles.headLineStyle1),
           const SizedBox(height: 20),
-          const AppTicketTabs(firstTab: "Upcoming", secondTab: "Previous"),
+          AppTicketTabs(
+            firstTab: "Upcoming",
+            secondTab: "Previous",
+            onChanged: (index) {
+              setState(() {
+                showUpcoming = index == 0;
+              });
+            },
+          ),
           const SizedBox(height: 20),
           TicketView(ticket: ticket, wholeScreen: true, joinBelow: true),
           // Passenger details
@@ -157,7 +167,7 @@ class _TicketScreenState extends State<TicketScreen> {
             ),
           ),
           const SizedBox(height: 20),
-          TicketView(ticket: ticketList[0], wholeScreen: true, isWhite: true),
+          TicketView(ticket: list[0], wholeScreen: true, isWhite: true),
           const SizedBox(height: 30),
         ],
       ),

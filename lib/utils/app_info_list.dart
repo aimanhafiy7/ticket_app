@@ -19,6 +19,27 @@ List<Map<String, dynamic>> ticketList = [
   },
 ];
 
+List<Map<String, dynamic>> previousTicketList = [
+  {
+    'from': {'code': 'KUL', 'name': 'Kuala Lumpur'},
+    'to': {'code': 'PEN', 'name': 'Penang'},
+    'flying_time': '1H 00M',
+    'date': '2 NOV',
+    'departure_time': '07:30 AM',
+    'number': 12,
+    'price': 99.00,
+  },
+  {
+    'from': {'code': 'JHB', 'name': 'Johor Bahru'},
+    'to': {'code': 'LGK', 'name': 'Langkawi'},
+    'flying_time': '1H 35M',
+    'date': '20 OCT',
+    'departure_time': '02:15 PM',
+    'number': 31,
+    'price': 149.00,
+  },
+];
+
 List<Map<String, dynamic>> hotelList = [
   {
     'image': 'one.png',
