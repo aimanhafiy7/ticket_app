@@ -31,9 +31,9 @@ class ProfileScreen extends StatelessWidget {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text("Book Tickets", style: Styles.headLineStyle1),
+                  Text("Aiman Hafiy", style: Styles.headLineStyle1),
                   const SizedBox(height: 2),
-                  Text("Kuala Lumpur", style: Styles.headLineStyle4),
+                  Text("Based on Serdang, Selangor", style: Styles.headLineStyle4),
                   const SizedBox(height: 8),
                   Container(
                     padding: const EdgeInsets.symmetric(
@@ -113,7 +113,7 @@ class ProfileScreen extends StatelessWidget {
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        "You have 150 flights in a year",
+                        "You have 5 flights in a year",
                         style: Styles.headLineStyle4
                             .copyWith(color: Colors.white70),
                       ),
