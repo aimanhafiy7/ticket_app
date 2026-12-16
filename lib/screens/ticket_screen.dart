@@ -167,7 +167,7 @@ class _TicketScreenState extends State<TicketScreen> {
             ),
           ),
           const SizedBox(height: 20),
-          TicketView(ticket: list[0], wholeScreen: true, isWhite: true),
+          TicketView(ticket: ticket, wholeScreen: true, isWhite: true),
           const SizedBox(height: 30),
         ],
       ),
